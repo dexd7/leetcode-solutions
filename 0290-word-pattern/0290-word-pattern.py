@@ -13,4 +13,5 @@ class Solution:
             ch_to_word[pattern[pointer]] = word
             word_to_ch[word] = pattern[pointer]
             pointer+=1
-        return pointer==len(pattern)
+        return pointer==len(pattern) # to make sure obtained pattern is exactly patterns length or else pattern might be bigger than the word and we still return true.
+        
