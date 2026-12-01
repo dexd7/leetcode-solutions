@@ -1,19 +1,15 @@
 class Solution:
     def evalRPN(self, tokens: list[str]) -> int:
-        stack = []
-        valid_operations = {'+', '-', '*', '/'}
+        RPN_stack = []
+        valid_ops = {'+': lambda a, b: a+b,
+        '-': lambda a, b: a-b,
+        '*': lambda a, b: a * b,
+        '/': lambda a, b: int(a/b)}
         for token in tokens:
-            if token not in valid_operations:
-                stack.append(int(token))
+            if token not in valid_ops:
+                RPN_stack.append(int(token))
             else:
-                b = stack.pop()
-                a = stack.pop()
-                if token == '+':
-                    stack.append(a+b)
-                elif token == '-':
-                    stack.append(a-b)
-                elif token == '*':
-                    stack.append(a*b)
-                elif token == '/':
-                    stack.append(int(a/b))
-        return stack[-1]
+                b, a = RPN_stack.pop(), RPN_stack.pop()
+                RPN_stack.append(valid_ops[token](a,b))
+        return RPN_stack[-1]
+             
