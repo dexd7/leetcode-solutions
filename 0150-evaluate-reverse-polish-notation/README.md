@@ -2,7 +2,7 @@
 
 **Difficulty:** Medium  
 **Language:** python3  
-**Runtime:** 2 ms (beats 62.2%)  
-**Memory:** 20.5 MB (beats 92.1%)  
+**Runtime:** 1 ms (beats 83.6%)  
+**Memory:** 20.5 MB (beats 50.8%)  
 
 [View problem](https://leetcode.com/problems/evaluate-reverse-polish-notation/)
